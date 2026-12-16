@@ -1,0 +1,57 @@
+@if (account(); as acc) {
+  <div class="checking-screen">
+    <!-- Airy Lavender Body with Hero Card -->
+    <div class="body-stage">
+      <section
+        class="hero-card"
+        [class.silver-theme]="checkingTheme() === 'silver'"
+        [class.gold-theme]="checkingTheme() === 'gold'"
+        [class.premium-black]="checkingTheme() === 'black'">
+        <!-- Translucent 'b' watermark glow -->
+        <app-buckme-logo class="watermark-b" variant="glyph" [size]="156" [color]="cardWatermarkColor()" />
+
+        <div class="card-brand">
+          <app-buckme-wordmark [height]="22" [color]="cardForegroundColor()" />
+          @if (checkingTheme() === 'black') {
+            <div class="premium-sub">PREMIUM</div>
+          }
+        </div>
+
+        <div class="balance">
+          {{ acc.checkingBalance | currency:'USD':'symbol':'1.0-0' }}
+        </div>
+
+        <div class="limit-pill">
+          <span class="card-ico">▭</span>
+          <span>Limit {{ formatCompactLimit(acc.checkingLimit) }}</span>
+        </div>
+      </section>
+
+      <div class="meta-strip">
+        <span>Account <strong class="mono">{{ acc.accountNumber }}</strong></span>
+        <span>&#64;{{ acc.buckTag }}</span>
+      </div>
+    </div>
+
+    <!-- Authentic Bottom Action Sheet -->
+    <div class="action-sheet">
+      <div class="sheet-handle"></div>
+
+      <a routerLink="/transfer" class="cta-ring" (click)="tap()">
+        <span class="cta-inner">Pay Someone</span>
+      </a>
+
+      <a routerLink="/savings" [queryParams]="{ step: 'amount' }" class="sheet-btn" (click)="tap()">
+        Buck Yourself
+      </a>
+
+      <a routerLink="/statement" class="sheet-btn" (click)="tap()">
+        View Transactions
+      </a>
+
+      <a routerLink="/atm" class="sheet-btn subtle" (click)="tap()">
+        ATM Cash · {{ acc.pocketCash | currency:'USD':'symbol':'1.0-0' }} in pocket
+      </a>
+    </div>
+  </div>
+}

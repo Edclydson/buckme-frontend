@@ -1,0 +1,29 @@
+.auth-wrap { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.hero { text-align: center; padding: 10px 0 4px; }
+.logo-ring {
+  margin: 0 auto 10px;
+  display: inline-flex;
+  filter: drop-shadow(0 12px 24px rgba(91, 50, 214, 0.34));
+}
+h1 {
+  margin: 0;
+  font-family: var(--bm-font-brand);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--bm-purple);
+  letter-spacing: -0.02em;
+}
+.tagline { margin: 6px auto 0; max-width: 270px; font-size: 0.84rem; color: var(--bm-ink-muted); }
+.mode-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px;
+  background: var(--bm-surface-2); border-radius: 14px; border: 1px solid var(--bm-border);
+}
+.mode-tabs button {
+  border: 0; background: transparent; color: var(--bm-ink-muted); font-weight: 700;
+  padding: 9px; border-radius: 10px; cursor: pointer;
+}
+.mode-tabs button.active {
+  background: #ffffff; color: var(--bm-purple);
+  box-shadow: 0 2px 8px rgba(30, 22, 54, 0.08);
+}
+.form-stack { display: flex; flex-direction: column; gap: 12px; }

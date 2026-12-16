@@ -1,0 +1,64 @@
+<div class="pending-screen">
+  <div class="pending-body">
+    <div class="section-label">Pending</div>
+
+    @if (loading()) {
+      <div class="empty-card">{{ toast.text('loadingPayouts') }}</div>
+    } @else if (items().length === 0) {
+      <div class="empty-card">
+        <strong>All caught up!</strong>
+        <span>{{ toast.text('emptyPayouts') }}</span>
+      </div>
+    } @else {
+      <div class="card-stack">
+        @for (item of items(); track item.id) {
+          <div
+            class="pending-card"
+            [class.selected]="selectedId() === item.id"
+            (click)="select(item)">
+            <!-- Sender Row -->
+            <div class="sender-row">
+              <span class="sender-avatar" [style.background]="item.senderAvatarColor">
+                {{ item.senderName[0] }}
+              </span>
+              <span class="sender-name">{{ item.senderName }}</span>
+            </div>
+
+            <!-- Amount Row with Purple Clock Icon -->
+            <div class="amount-row">
+              <svg class="clock-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.2" stroke="#532CC8" stroke-width="2"/>
+                <path d="M12 7V12.2L15.2 14" stroke="#532CC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="plus-amount">+ {{ item.amount | currency:'USD':'symbol':'1.0-0' }}</span>
+            </div>
+
+            @if (selectedId() === item.id) {
+              <div class="claim-bar" (click)="$event.stopPropagation()">
+                @if (item.description) {
+                  <div class="desc-line">{{ item.description }}</div>
+                }
+                <div class="claim-actions">
+                  <button
+                    type="button"
+                    class="claim-btn"
+                    [disabled]="busyId() === item.id"
+                    (click)="claim(item)">
+                    {{ busyId() === item.id ? 'Claiming...' : 'Accept to Checking' }}
+                  </button>
+                  <button
+                    type="button"
+                    class="decline-btn"
+                    [disabled]="busyId() === item.id"
+                    (click)="decline(item)">
+                    Decline
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

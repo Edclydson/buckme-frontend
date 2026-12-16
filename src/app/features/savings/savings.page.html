@@ -1,0 +1,217 @@
+@if (account(); as acc) {
+  <!-- VIEW 1: AUTHENTIC GTA VI "POUPANÇA FAMÍLIA" OVERVIEW -->
+  @if (view() === 'overview') {
+    <div class="family-screen" [class]="'family-screen ' + displayedTier().toLowerCase()">
+      <!-- Authentic GTA VI BuckMe Mascot Family Stage (tap to animate or preview tiers!) -->
+      <div class="mascot-stage-wrap">
+        <app-buckme-mascot [tier]="displayedTier()" [height]="184" />
+        <button
+          type="button"
+          class="story-pill"
+          (click)="toggleStoryPreview()"
+          [title]="storyPlaying() ? 'Parar prévia animada' : 'Ver animação de evolução dos mascotes'">
+          {{ storyPlaying() ? '■ Parar prévia' : '▶ Ver evolução' }}
+        </button>
+      </div>
+
+      <!-- White Rounded Progress & Tier Card -->
+      <div class="overview-card-wrap">
+        <div class="overview-card">
+          <div class="ov-amount">{{ acc.savingsBalance | currency:'USD':'symbol':'1.0-0' }}</div>
+
+          <div class="rank-pill">{{ satiricalRank() }}</div>
+
+          <!-- 4 Milestone Lock Badges -->
+          <div class="lock-badges">
+            @for (t of tiers; track t.code; let i = $index) {
+              <span
+                class="lock-circle"
+                [class.unlocked]="acc.savingsBalance >= t.req && i > 0 || (i === 0 && acc.savingsBalance >= 5000)"
+                [title]="t.name + ' · ' + t.reqLabel">
+                {{ (i === 0 ? acc.savingsBalance >= 5000 : acc.savingsBalance >= t.req) ? '✓' : '🔒' }}
+              </span>
+            }
+          </div>
+
+          <!-- Slim Purple Progress Bar -->
+          <div class="ov-progress-track">
+            <div class="ov-progress-fill" [style.width.%]="currentGoalPct()"></div>
+          </div>
+
+          <div class="ov-next-label">
+            @if (remainingToGoal() > 0) {
+              {{ remainingToGoal() | currency:'USD':'symbol':'1.0-0' }} para a próxima meta
+            } @else {
+              Meta máxima atingida · BuckMe Black
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom White Action Sheet matching GTA VI screenshot -->
+      <div class="action-sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button type="button" class="buck-cta-ring" (click)="openAmount()">
+          <span class="buck-cta-inner">Transferência</span>
+        </button>
+        <a routerLink="/statement" class="cancel-btn link-btn" (click)="tap()">Ver transações</a>
+      </div>
+    </div>
+  }
+
+  <!-- VIEW 2: AMOUNT / BUCK YOURSELF SCREEN -->
+  @else if (view() === 'amount') {
+    <div class="amount-screen">
+      <div class="lavender-body">
+        <div class="white-card amount-card">
+          <div class="amount-input-wrap">
+            <span class="dollar-sign">$</span>
+            <input
+              class="big-amount-input"
+              type="number"
+              min="1"
+              [max]="acc.checkingBalance"
+              step="10"
+              [style.width.ch]="amountInputCh()"
+              [ngModel]="stashAmount()"
+              (ngModelChange)="onManualAmount($event)"
+              aria-label="Amount to transfer to Family Savings"
+            />
+          </div>
+
+          <div class="stepper-row">
+            <button
+              type="button"
+              class="step-arrow"
+              [disabled]="stashAmount() <= minAmount()"
+              (click)="stepAmount(-1)"
+              aria-label="Diminuir $100">‹</button>
+            <span class="step-label">{{ stepLabel() }}</span>
+            <button
+              type="button"
+              class="step-arrow"
+              [disabled]="stashAmount() >= maxAmount()"
+              (click)="stepAmount(1)"
+              aria-label="Aumentar $100">›</button>
+          </div>
+        </div>
+
+        <div class="white-card preview-card">
+          <div class="acct-row">
+            <div
+              class="mini-card-thumb purple-thumb"
+              [class.silver-thumb]="acc.tier === 'HUSTLER' || (acc.checkingLimit > 15000 && acc.checkingLimit <= 100000)"
+              [class.gold-thumb]="acc.tier === 'VICE_VIP' || (acc.checkingLimit > 100000 && acc.checkingLimit <= 500000)"
+              [class.black-thumb]="acc.tier === 'PREMIUM_BLACK' || acc.checkingLimit > 500000">
+              <span>b</span>
+            </div>
+            <div class="acct-meta">
+              <div class="acct-name">Checking Account</div>
+              <div class="acct-bal" [class.invalid]="projectedChecking() < 0">
+                {{ projectedChecking() | currency:'USD':'symbol':'1.0-0' }}
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-divider">
+            <span class="line"></span>
+            <span class="flow-arrow">⌄</span>
+          </div>
+
+          <div class="acct-row">
+            <div class="mini-card-thumb piggy-thumb"><span>🐷</span></div>
+            <div class="acct-meta">
+              <div class="acct-name">Family Savings</div>
+              <div class="acct-bal">{{ projectedSavings() | currency:'USD':'symbol':'1.0-0' }}</div>
+            </div>
+          </div>
+
+          <div class="goal-status">
+            <span class="goal-icon-col">
+              <span class="goal-check" [class.reached]="goalReached()">✓</span>
+            </span>
+            <span class="goal-text">
+              @if (acc.nextTierRequiredSavings) {
+                Goal {{ formatCompactGoal(acc.nextTierRequiredSavings) }}
+              } @else {
+                Max Goal · BuckMe Black
+              }
+            </span>
+          </div>
+
+          <div class="dual-progress">
+            <div class="bar-current" [style.width.%]="currentGoalPct()"></div>
+            <div class="bar-preview" [style.width.%]="previewAddedPct()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-sheet">
+        <div class="sheet-handle"></div>
+        <button
+          type="button"
+          class="buck-cta-ring"
+          [disabled]="loading() || stashAmount() <= 0 || projectedChecking() < 0"
+          (click)="buckYourself()">
+          <span class="buck-cta-inner">
+            {{ loading() ? 'Processing...' : 'Buck Yourself' }}
+          </span>
+        </button>
+        <button type="button" class="cancel-btn" (click)="openOverview()">Cancel</button>
+      </div>
+    </div>
+  }
+
+  <!-- VIEW 3: VAULT LOCK, EMERGENCY WITHDRAW & GOALS -->
+  @else {
+    <div class="amount-screen">
+      <div class="settings-body">
+        <section class="white-card stack">
+          <div class="lock-row">
+            <div>
+              <div class="sec-title">Trava de Proteção do Cofre</div>
+              <div class="small-muted">
+                {{ acc.savingsLocked ? 'Modo GTA VI: Poupança travada contra gastos impulsivos.' : 'Destravado: Saque de emergência liberado para Checking.' }}
+              </div>
+            </div>
+            <button type="button" class="bm-btn bm-btn-ghost" (click)="toggleLock(!acc.savingsLocked)">
+              {{ acc.savingsLocked ? 'Destravar' : 'Travar' }}
+            </button>
+          </div>
+
+          @if (!acc.savingsLocked) {
+            <div class="withdraw-row">
+              <input
+                class="bm-input mono"
+                type="number"
+                min="0.01"
+                step="0.01"
+                name="withdrawAmount"
+                [(ngModel)]="withdrawAmount"
+                placeholder="Valor para sacar..."
+              />
+              <button type="button" class="bm-btn bm-btn-danger" (click)="withdraw()" [disabled]="loading()">
+                Sacar
+              </button>
+            </div>
+          }
+        </section>
+
+        <section class="white-card">
+          <div class="sec-title">Metas da Poupança Família</div>
+          <div class="tier-list">
+            @for (t of tiers; track t.code) {
+              <div class="tier-item" [class.reached]="acc.savingsBalance >= t.req" [class.current]="acc.tier === t.code">
+                <div>
+                  <strong>{{ t.name }}</strong>
+                  <small>Limite Checking {{ t.cap }} · Meta {{ t.reqLabel }}</small>
+                </div>
+                <span class="badge">{{ acc.tier === t.code ? 'ATIVO' : (acc.savingsBalance >= t.req ? '✓' : '🔒') }}</span>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  }
+}

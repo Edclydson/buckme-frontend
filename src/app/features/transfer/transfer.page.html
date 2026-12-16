@@ -1,0 +1,85 @@
+<div class="page">
+  <div class="page-head">
+    <h1>⇄ BuckPix</h1>
+    <p class="sub">Instant P2P across Leonida. Zero Fleeca paperwork.</p>
+  </div>
+
+  @if (account(); as acc) {
+    <div class="bal-strip bm-card-soft">
+      <span>Available Checking</span>
+      <strong class="mono">{{ acc.checkingBalance | currency:'USD':'symbol':'1.2-2' }}</strong>
+    </div>
+  }
+
+  <form class="bm-card stack" (ngSubmit)="send()">
+    <div>
+      <label class="bm-label" for="rec">Recipient &#64;BuckTag or Email</label>
+      <div class="lookup-row">
+        <input
+          id="rec"
+          class="bm-input"
+          name="recipient"
+          [(ngModel)]="recipient"
+          (blur)="lookup()"
+          placeholder="&#64;bucktag"
+          required
+        />
+        <button type="button" class="bm-btn bm-btn-ghost" (click)="lookup()">Find</button>
+      </div>
+
+
+      @if (foundRecipient(); as r) {
+        <div class="recipient-badge">
+          <span class="dot"></span>
+          <div>
+            <strong>{{ r.fullName }}</strong>
+            <small>&#64;{{ r.buckTag }} · {{ r.tierLabel }}</small>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div>
+      <label class="bm-label" for="amt">Amount (USD)</label>
+      <input
+        id="amt"
+        class="bm-input mono amount-input"
+        type="number"
+        min="0.01"
+        step="0.01"
+        name="amount"
+        [(ngModel)]="amount"
+        placeholder="0.00"
+        required
+      />
+      <div class="chips">
+        @for (preset of presets; track preset) {
+          <button type="button" class="bm-chip" (click)="setAmount(preset)">+{{ preset | currency:'USD':'symbol':'1.0-0' }}</button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label class="bm-label" for="memo">Note (optional)</label>
+      <input id="memo" class="bm-input" name="memo" [(ngModel)]="memo" placeholder="Gas, tacos, or hush money..." />
+    </div>
+
+    <button class="bm-btn bm-btn-primary" type="submit" [disabled]="loading()">
+      {{ loading() ? toast.text('movingMoney') : 'Send BuckPix Now' }}
+    </button>
+  </form>
+
+  @if (receipt(); as tx) {
+    <div class="receipt bm-card">
+      <div class="r-head">
+        <span class="r-ok">✓ BUCKPIX SENT</span>
+        <span class="mono r-time">{{ tx.createdAt | date:'short' }}</span>
+      </div>
+      <div class="r-amt">{{ tx.amount | currency:'USD':'symbol':'1.2-2' }}</div>
+      <div class="r-row"><span>To</span><strong>{{ tx.counterpartyName }} (&#64;{{ tx.counterpartyTag }})</strong></div>
+      <div class="r-row"><span>Memo</span><span>{{ tx.description }}</span></div>
+      <div class="r-row"><span>Balance After</span><span class="mono">{{ tx.balanceAfter | currency:'USD':'symbol':'1.2-2' }}</span></div>
+      <button type="button" class="bm-btn bm-btn-ghost" (click)="closeReceipt()">Done</button>
+    </div>
+  }
+</div>

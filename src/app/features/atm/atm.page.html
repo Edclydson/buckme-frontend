@@ -1,0 +1,155 @@
+@if (successVisible()) {
+  <section class="atm-terminal atm-terminal-success" [attr.aria-label]="toast.text('atmTransactionComplete')">
+    <div class="terminal-body">
+      <div class="terminal-success" role="status">
+        <app-buckme-logo [size]="110" color="#ffffff" />
+        <app-buckme-wordmark [height]="34" color="#ffffff" />
+        <p>{{ toast.text('atmThankYou') }}</p>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="atm-terminal" aria-labelledby="atm-menu-heading">
+    <header class="terminal-header">
+      <app-buckme-logo [size]="28" />
+      <h1 id="atm-menu-heading">{{ toast.text(menuOpen() ? 'atmYourAccount' : tab() === 'deposit' ? 'atmMenuDeposit' : 'atmMenuWithdraw') }}</h1>
+      <strong class="terminal-balance" [attr.aria-label]="toast.text('atmBalance') + ': ' + menuBalance()">
+        {{ menuBalance() }}
+      </strong>
+    </header>
+
+    @if (menuOpen()) {
+      <div class="terminal-body">
+        <div class="terminal-options">
+          <p>{{ toast.text('atmChooseOperation') }}</p>
+          <button type="button" class="terminal-option" [disabled]="!account()" (click)="setTab('deposit')">
+            {{ toast.text('atmMenuDeposit') }}
+          </button>
+          <button type="button" class="terminal-option" [disabled]="!account()" (click)="setTab('withdraw')">
+            {{ toast.text('atmMenuWithdraw') }}
+          </button>
+          <a class="terminal-option" routerLink="/statement" (click)="tap()">
+            {{ toast.text('atmMenuTransactions') }}
+          </a>
+          @if (accountUnavailable()) {
+            <p role="status">{{ toast.text('atmAccountUnavailable') }}</p>
+            <button type="button" class="terminal-option" (click)="refreshAccount()">
+              {{ toast.text('atmRetry') }}
+            </button>
+          } @else if (!account()) {
+            <p role="status">{{ toast.text('loadingAccount') }}</p>
+          }
+        </div>
+      </div>
+    } @else if (tab() === 'deposit') {
+      <div class="terminal-body">
+        <form id="atm-deposit" class="terminal-options deposit-form" (ngSubmit)="executeAtm()">
+          <label for="deposit-amount">{{ toast.text('atmDepositAmount') }}</label>
+          <p id="deposit-limit">{{ toast.text('atmCheckingLimit') }}: {{ formatAmount(account()?.checkingLimit ?? 0) }}</p>
+          <div class="deposit-card">
+            <div class="deposit-value">
+              <input
+                id="deposit-amount"
+                type="number"
+                inputmode="decimal"
+                name="amount"
+                required
+                min="0.01"
+                step="0.01"
+                [max]="depositMax()"
+                [disabled]="loading() || !depositMax()"
+                [(ngModel)]="amount"
+                aria-describedby="deposit-limit" />
+              <span aria-hidden="true">{{ formatAmount(amount ?? 0) }}</span>
+            </div>
+            <div class="deposit-controls">
+              <button type="button" class="deposit-adjust" [attr.aria-label]="toast.text('atmDecreaseAmount')"
+                [disabled]="loading() || !depositMax() || (amount ?? 0) <= 0.01" (click)="stepDeposit(-100)">‹</button>
+              <button type="button" class="deposit-max" [class.selected]="depositMax() > 0 && amount === depositMax()"
+                [disabled]="loading() || !depositMax()" (click)="setMax()">{{ toast.text('atmMaximum') }}</button>
+              <button type="button" class="deposit-adjust" [attr.aria-label]="toast.text('atmIncreaseAmount')"
+                [disabled]="loading() || !depositMax() || (amount ?? 0) >= depositMax()" (click)="stepDeposit(100)">›</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    } @else if (account(); as acc) {
+      <div class="terminal-body terminal-operation">
+        <div class="page">
+          <button type="button" class="bm-btn bm-btn-ghost atm-menu-back" (click)="openMenu()">
+            ‹ {{ toast.text('atmMenuBack') }}
+          </button>
+          <p class="sub">Secure pocket cash before you get busted or wasted.</p>
+
+          <div class="split">
+            <div class="bm-card stat">
+              <span class="lbl">POCKET CASH</span>
+              <strong class="mono">{{ formatAmount(acc.pocketCash) }}</strong>
+              <small>Cap {{ formatAmount(acc.pocketCashLimit) }}</small>
+            </div>
+            <div class="bm-card stat">
+              <span class="lbl">CHECKING</span>
+              <strong class="mono purple">{{ formatAmount(acc.checkingBalance) }}</strong>
+              <small>Cap {{ formatAmount(acc.checkingLimit) }}</small>
+            </div>
+          </div>
+
+          <div class="mode-tabs">
+            <button type="button" [class.active]="tab() === 'deposit'" (click)="setTab('deposit')">Deposit Cash</button>
+            <button type="button" [class.active]="tab() === 'withdraw'" (click)="setTab('withdraw')">Withdraw Cash</button>
+          </div>
+
+          <form class="bm-card stack" (ngSubmit)="executeAtm()">
+            <label class="bm-label" for="atmAmt">
+              {{ tab() === 'deposit' ? 'Pocket → Checking' : 'Checking → Pocket' }}
+            </label>
+            <input
+              id="atmAmt"
+              class="bm-input mono amt-in"
+              type="number"
+              min="0.01"
+              step="0.01"
+              name="amount"
+              [(ngModel)]="amount"
+              placeholder="0.00"
+              required
+            />
+            <div class="chips">
+              <button type="button" class="bm-chip" (click)="setAmount(500)">+{{ formatAmount(500) }}</button>
+              <button type="button" class="bm-chip" (click)="setAmount(2000)">+{{ formatAmount(2000) }}</button>
+              <button type="button" class="bm-chip" (click)="setMax()">Max</button>
+            </div>
+            <button class="bm-btn bm-btn-primary" type="submit" [disabled]="loading()">
+              {{ tab() === 'deposit' ? 'Deposit at ATM' : 'Dispense Pocket Cash' }}
+            </button>
+          </form>
+
+          <section class="bm-card-soft stack payout-box">
+            <div class="p-title">🌴 Leonida Street Payout (Simulator)</div>
+            <p class="p-desc">Need cash to test leveling up to Chapter 4 BuckMe Black Card? Claim a simulated Vice City job payout straight to your pocket.</p>
+            <div class="chips">
+              <button type="button" class="bm-btn bm-btn-ghost" (click)="claimPayout(2500)">+{{ formatAmount(2500) }}</button>
+              <button type="button" class="bm-btn bm-btn-ghost" (click)="claimPayout(5000)">+{{ formatAmount(5000) }}</button>
+              <button type="button" class="bm-btn bm-btn-primary" (click)="claimPayout(10000)">+{{ formatAmount(10000) }} Heist</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    }
+
+    <footer class="terminal-footer">
+      @if (!menuOpen() && tab() === 'deposit') {
+        <div class="deposit-actions">
+          <button type="button" class="terminal-exit" [disabled]="loading()" (click)="openMenu()">
+            {{ toast.text('atmBack') }}
+          </button>
+          <button type="submit" class="terminal-exit deposit-confirm" form="atm-deposit" [disabled]="loading() || !canDeposit">
+            {{ toast.text('atmConfirm') }}
+          </button>
+        </div>
+      } @else {
+        <a class="terminal-exit" routerLink="/" (click)="tap()">{{ toast.text('atmMenuExit') }}</a>
+      }
+    </footer>
+  </section>
+}

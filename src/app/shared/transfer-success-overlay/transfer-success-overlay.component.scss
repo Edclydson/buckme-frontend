@@ -1,0 +1,48 @@
+.tx-overlay {
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 95;
+  background: #e9e7f0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 20px;
+  cursor: pointer;
+  animation: overlayIn 0.16s ease-out;
+}
+
+.mint-stage {
+  position: relative;
+  height: min(46vh, 380px);
+  width: min(100%, 520px);
+  border-radius: 16px;
+  background: #c5dfd0;
+  overflow: hidden;
+}
+
+.stage-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.text-stage {
+  width: min(100%, 520px);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 30px;
+  gap: 6px;
+  text-align: center;
+}
+.tx-title { font-size: 1.25rem; font-weight: 800; color: #2c2838; letter-spacing: -0.02em; }
+.tx-sub { font-size: 0.92rem; font-weight: 500; color: #6b657d; }
+.tx-amt { margin-top: 8px; font-size: 1.12rem; font-weight: 800; color: #5b2fd6; font-variant-numeric: tabular-nums; }
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

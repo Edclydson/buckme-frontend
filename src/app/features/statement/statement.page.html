@@ -1,0 +1,40 @@
+<div class="page">
+  <div class="page-head">
+    <h1>☰ Ledger</h1>
+    <p class="sub">Immutable buckme transaction history.</p>
+  </div>
+
+  <div class="filters">
+    @for (f of filters; track f.key) {
+      <button
+        type="button"
+        class="bm-chip"
+        [class.active]="activeFilter() === f.key"
+        (click)="selectFilter(f.key)">
+        {{ f.label }}
+      </button>
+    }
+  </div>
+
+  <div class="bm-card list">
+    @if (loading()) {
+      <div class="empty">{{ toast.text('loadingLedger') }}</div>
+    } @else if (items().length === 0) {
+      <div class="empty">{{ toast.text('emptyLedger') }}</div>
+    } @else {
+      @for (tx of items(); track tx.id) {
+        <div class="row">
+          <div class="ico" [class]="tx.direction.toLowerCase()">{{ icon(tx.type) }}</div>
+          <div class="mid">
+            <div class="name">{{ tx.counterpartyName || tx.type }}</div>
+            <div class="desc">{{ tx.description || tx.type }}</div>
+            <div class="time mono">{{ tx.createdAt | date:'MMM d, HH:mm' }} · Bal {{ tx.balanceAfter | currency:'USD':'symbol':'1.2-2' }}</div>
+          </div>
+          <div class="amt mono" [class]="tx.direction.toLowerCase()">
+            {{ tx.direction === 'CREDIT' ? '+' : (tx.direction === 'DEBIT' ? '-' : '') }}{{ tx.amount | currency:'USD':'symbol':'1.2-2' }}
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

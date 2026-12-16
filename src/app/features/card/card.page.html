@@ -1,0 +1,83 @@
+@if (card(); as c) {
+  <div class="page">
+    <div class="page-head">
+      <h1>▭ Virtual Card</h1>
+      <p class="sub">Tap the card to flip for CVV. Reach Chapter 4 for BuckMe Black.</p>
+    </div>
+
+    <div class="card-scene" (click)="flip()">
+      <div class="card-3d" [class.flipped]="flipped()">
+        <div class="card-face front" [class.black]="c.blackCard" [class.frozen]="c.frozen">
+          <div class="c-top">
+            <app-buckme-wordmark [height]="22" [color]="c.blackCard ? '#F5C451' : '#FFFFFF'" />
+            <span class="c-tier">{{ c.blackCard ? '★ BLACK' : 'DEBIT' }}</span>
+          </div>
+          <div class="c-chip"></div>
+          <div class="c-num mono">{{ revealed() ? c.cardNumber : c.maskedNumber }}</div>
+          <div class="c-foot">
+            <div>
+              <small>CARDHOLDER</small>
+              <strong>{{ c.holderName }}</strong>
+            </div>
+            <div>
+              <small>EXPIRES</small>
+              <strong class="mono">{{ pad(c.expiryMonth) }}/{{ c.expiryYear % 100 }}</strong>
+            </div>
+          </div>
+          @if (c.frozen) {
+            <div class="frozen-banner">❄️ FROZEN</div>
+          }
+        </div>
+
+        <div class="card-face back" [class.black]="c.blackCard">
+          <div class="magstripe"></div>
+          <div class="cvv-strip">
+            <span>DYNAMIC CVV</span>
+            <strong class="mono">{{ c.cvv }}</strong>
+          </div>
+          <div class="back-note">Issued by buckme Financial · Leonida, VC</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-grid">
+      <button type="button" class="bm-btn bm-btn-ghost" (click)="toggleReveal()">
+        {{ revealed() ? 'Hide Number' : 'Reveal Number' }}
+      </button>
+      <button type="button" class="bm-btn bm-btn-ghost" (click)="copyNumber(c.cardNumber)">
+        Copy PAN
+      </button>
+      <button type="button" class="bm-btn bm-btn-ghost" (click)="rotateCvv()">
+        Rotate CVV
+      </button>
+      <button
+        type="button"
+        class="bm-btn"
+        [class.bm-btn-primary]="c.frozen"
+        [class.bm-btn-danger]="!c.frozen"
+        (click)="toggleFreeze(!c.frozen)">
+        {{ c.frozen ? 'Unfreeze Card' : 'Freeze Card' }}
+      </button>
+    </div>
+
+    <section class="bm-card stack">
+      <div class="lim-head">
+        <span>Monthly Spending Limit</span>
+        <strong class="mono">{{ limitInput | currency:'USD':'symbol':'1.0-0' }}</strong>
+      </div>
+      <input
+        type="range"
+        min="500"
+        [max]="account()?.checkingLimit || 15000"
+        step="500"
+        [(ngModel)]="limitInput"
+        class="slider"
+      />
+      <button type="button" class="bm-btn bm-btn-primary" (click)="saveLimit()">
+        Save Card Limit
+      </button>
+    </section>
+  </div>
+} @else {
+  <div class="loading">{{ toast.text('loadingCard') }}</div>
+}

@@ -1,0 +1,203 @@
+@if (account(); as acc) {
+  <div class="dash">
+    <div class="dash-col">
+    <!-- 1. AUTHENTIC TIER-COLORED CHECKING ACCOUNT CARD (Purple / Silver / Gold / Premium Black) -->
+    <a
+      routerLink="/checking"
+      class="checking-card"
+      [class.silver-theme]="checkingTheme() === 'silver'"
+      [class.gold-theme]="checkingTheme() === 'gold'"
+      [class.black-theme]="checkingTheme() === 'black'"
+      (click)="tap()">
+      <!-- Giant translucent stylized 'b' watermark -->
+      <app-buckme-logo class="watermark-b" variant="glyph" [size]="156" [color]="cardWatermarkColor()" />
+
+      <div class="checking-top">
+        <div>
+          <app-buckme-wordmark [height]="20" [color]="cardForegroundColor()" />
+          @if (checkingTheme() === 'black') {
+            <span class="premium-tag">PREMIUM</span>
+          }
+        </div>
+        <button type="button" class="cap-badge" (click)="toggleHide($event)">
+          {{ hideBalances() ? 'Show' : 'Hide' }}
+        </button>
+      </div>
+
+      <div class="checking-balance">
+        {{ hideBalances() ? '••••••' : (acc.checkingBalance | currency:'USD':'symbol':'1.0-0') }}
+      </div>
+
+      <div class="checking-pill">
+        <span class="pill-ico">▭</span>
+        <span>Checking Account</span>
+        <span class="pill-cap">Limit {{ acc.checkingLimit | currency:'USD':'symbol':'1.0-0' }}</span>
+      </div>
+    </a>
+
+    <!-- Pending Transactions Alert Pill (when pending payouts exist) -->
+    @if (pending().length > 0) {
+      <a routerLink="/pending" class="pending-banner" (click)="tap()">
+        <span class="p-dot">{{ pending().length }}</span>
+        <span>Pending Transaction{{ pending().length > 1 ? 's' : '' }} waiting</span>
+        <span class="p-arrow">›</span>
+      </a>
+    }
+
+    <!-- 2. AUTHENTIC BORDERED FAMILY SAVINGS CARD WITH MASCOT -->
+    <a routerLink="/savings" class="savings-card bm-card" (click)="tap()">
+      <div class="mascot-box">
+        <app-buckme-mascot [tier]="acc.tier" [height]="152" [interactive]="false" />
+      </div>
+
+      <div class="savings-amount">
+        {{ hideBalances() ? '••••' : (acc.savingsBalance | currency:'USD':'symbol':'1.0-0') }}
+      </div>
+
+      <div class="goal-track">
+        <div class="goal-fill" [style.width.%]="goalPercent()"></div>
+      </div>
+
+      <div class="goal-caption">
+        @if (remainingToGoal() > 0) {
+          {{ remainingToGoal() | currency:'USD':'symbol':'1.0-0' }} to next goal
+        } @else {
+          Max goal reached · BuckMe Black unlocked
+        }
+      </div>
+
+      <div class="outlined-pill">
+        <span>🐷</span>
+        <span>Family Savings</span>
+      </div>
+    </a>
+
+    <!-- 7. RECENT ACTIVITY -->
+    <section class="bm-card-soft">
+      <div class="sec-head">
+        <h2>Recent Activity</h2>
+        <a routerLink="/statement" class="see-all" (click)="tap()">See all →</a>
+      </div>
+      @if (recent().length === 0) {
+        <p class="empty">{{ toast.text('emptyActivity') }}</p>
+      } @else {
+        <div class="tx-list">
+          @for (tx of recent(); track tx.id) {
+            <div class="tx-row">
+              <div class="tx-icon" [class]="tx.direction.toLowerCase()">{{ txIcon(tx.type) }}</div>
+              <div class="tx-info">
+                <div class="tx-name">{{ tx.counterpartyName || tx.type }}</div>
+                <div class="tx-sub">{{ tx.description || tx.type }} · {{ tx.createdAt | date:'shortTime' }}</div>
+              </div>
+              <div class="tx-amt mono" [class]="tx.direction.toLowerCase()">
+                {{ tx.direction === 'CREDIT' ? '+' : (tx.direction === 'DEBIT' ? '-' : '') }}{{ tx.amount | currency:'USD':'symbol':'1.2-2' }}
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+    </div>
+    <div class="dash-col">
+    <!-- 3. ACTION CARDS -->
+    <section class="actions-card bm-card">
+      <div class="action-grid">
+        <a routerLink="/transfer" class="act-tile" (click)="tap()">
+          <span class="act-ico">⇄</span>
+          <strong>BuckPix</strong>
+          <small>Send P2P</small>
+        </a>
+        <a routerLink="/atm" class="act-tile" (click)="tap()">
+          <span class="act-ico">💵</span>
+          <strong>ATM Cash</strong>
+          <small>{{ acc.pocketCash | currency:'USD':'symbol':'1.0-0' }} pocket</small>
+        </a>
+        <a routerLink="/card" class="act-tile" (click)="tap()">
+          <span class="act-ico">▭</span>
+          <strong>Virtual Card</strong>
+          <small>3D &amp; CVV</small>
+        </a>
+        <a routerLink="/statement" class="act-tile" (click)="tap()">
+          <span class="act-ico">☰</span>
+          <strong>Ledger</strong>
+          <small>History</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. PERKS / BENEFÍCIOS ROW -->
+    <button type="button" class="perks-row" (click)="togglePerks()">
+      <span
+        class="perk-mini-card"
+        [class.silver]="checkingTheme() === 'silver'"
+        [class.gold]="checkingTheme() === 'gold'"
+        [class.black]="checkingTheme() === 'black'"
+        aria-hidden="true">
+        <app-buckme-logo variant="glyph" [size]="14" [color]="cardForegroundColor()" />
+      </span>
+      <span class="perks-label">Benefícios</span>
+      <span class="row-chev" [class.open]="perksOpen()">›</span>
+    </button>
+
+    @if (perksOpen()) {
+      <section class="perks-drawer bm-card">
+        @for (perk of perks; track perk.code) {
+          <div class="perk-item" [class.active]="acc.tier === perk.code">
+            <span class="perk-swatch" [class]="perk.swatch" aria-hidden="true"></span>
+            <div class="perk-copy">
+              <strong>{{ perk.title }} · {{ perk.limit }}</strong>
+              <small>{{ perk.desc }}</small>
+            </div>
+            @if (acc.tier === perk.code) {
+              <span class="perk-check">✓</span>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- 5. AUTHENTIC GTA VI ATM FINDER CARD -->
+    <a routerLink="/atm" class="atm-finder bm-card" (click)="tap()">
+      <div class="atm-finder-top">
+        <svg class="atm-hand-svg" viewBox="0 0 66 64" fill="none" aria-hidden="true">
+          <rect x="8" y="4" width="34" height="46" rx="3.5" stroke="#5B32D6" stroke-width="1.9"/>
+          <line x1="16" y1="4" x2="16" y2="50" stroke="#5B32D6" stroke-width="1.9"/>
+          <circle cx="32" cy="15" r="4.2" stroke="#5B32D6" stroke-width="1.9"/>
+          <path
+            d="M31 46V28a3 3 0 0 1 6 0v8a3 3 0 0 1 6 0 3 3 0 0 1 6 2 3 3 0 0 1 5 3l-1 11c-1 8-9 9-9 9H34c-6-1-7-8-7-8l-2-9a3 3 0 0 1 6-2Z"
+            fill="#FAF9FD"
+            stroke="#1E1A2E"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <strong class="atm-finder-title">Localizador de ATM</strong>
+      </div>
+      <div class="outlined-pill">
+        <span>💵</span>
+        <span>Definir destino</span>
+      </div>
+    </a>
+
+    <!-- 6. FAQs SECTION -->
+    <section class="faq-section">
+      <h2 class="faq-heading">FAQs</h2>
+      @for (item of faqs; track item.q; let i = $index) {
+        <button type="button" class="faq-item" [class.open]="openFaq() === i" (click)="toggleFaq(i)">
+          <div class="faq-q-row">
+            <span>{{ item.q }}</span>
+            <span class="row-chev" [class.open]="openFaq() === i">›</span>
+          </div>
+          @if (openFaq() === i) {
+            <p class="faq-a">{{ item.a }}</p>
+          }
+        </button>
+      }
+    </section>
+
+    </div>
+  </div>
+} @else {
+  <div class="loading-box">{{ toast.text('loadingAccount') }}</div>
+}

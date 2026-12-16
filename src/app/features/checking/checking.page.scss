@@ -1,0 +1,215 @@
+.checking-screen {
+  margin: 0;
+  min-height: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(43, 29, 82, 0.10);
+  display: flex;
+  flex-direction: column;
+  background: #e2dcf0;
+}
+
+.sub-header {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f5f3fa;
+  border-bottom: 1px solid #d8d1e8;
+}
+.back-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #4824c2;
+  text-decoration: none;
+  font-size: 1.5rem;
+  border-radius: 10px;
+}
+.back-btn:hover { background: var(--bm-purple-soft); }
+.sub-title {
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #4824c2;
+}
+
+.body-stage {
+  flex: 1;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  background: linear-gradient(135deg, #542ed6 0%, #7436e8 54%, #ab3ce9 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(45, 29, 94, 0.24);
+}
+
+.hero-card.silver-theme {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.42), transparent 56%),
+              linear-gradient(135deg, #eef2f8 0%, #cbd3e1 52%, #98a3b7 100%);
+  color: #1f2536;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(82, 94, 118, 0.28);
+}
+
+.hero-card.gold-theme {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 248, 214, 0.42), transparent 56%),
+              linear-gradient(135deg, #fae69e 0%, #e2b33c 52%, #b57e14 100%);
+  color: #2d1d04;
+  border: 1px solid rgba(255, 243, 196, 0.55);
+  box-shadow: 0 12px 28px rgba(176, 122, 18, 0.32);
+}
+
+/* Authentic GTA VI BuckMe PREMIUM Matte Black & Smoky Silver Card */
+.hero-card.premium-black {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.24), transparent 52%),
+              linear-gradient(145deg, #1b1b20 0%, #0d0d11 58%, #070709 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.hero-card.silver-theme .limit-pill {
+  border-color: rgba(31, 37, 54, 0.34);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-card.gold-theme .limit-pill {
+  border-color: rgba(45, 29, 4, 0.34);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.watermark-b {
+  position: absolute;
+  left: -8px;
+  top: -12px;
+  width: 148px;
+  height: 168px;
+  color: rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.hero-card.premium-black .watermark-b {
+  color: rgba(255, 255, 255, 0.1);
+}
+
+.card-brand {
+  position: relative;
+  line-height: 1.1;
+}
+.wordmark {
+  font-family: var(--bm-font-brand);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.premium-sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.balance {
+  position: relative;
+  text-align: right;
+  font-size: 2.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin: 12px 2px 14px;
+  line-height: 1;
+}
+
+.limit-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.meta-strip {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #635c7a;
+  padding: 0 4px;
+}
+
+/* Bottom Action Sheet */
+.action-sheet {
+  background: #f8f7fc;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  padding: 10px 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 -8px 24px rgba(40, 26, 86, 0.08);
+}
+.sheet-handle {
+  width: 56px;
+  height: 4px;
+  border-radius: 99px;
+  background: #d2cce0;
+  margin: 0 auto 4px;
+}
+
+.cta-ring {
+  display: block;
+  text-decoration: none;
+  padding: 3px;
+  border-radius: 13px;
+  border: 2px solid #592cd4;
+  transition: transform 0.12s ease;
+}
+.cta-ring:active { transform: scale(0.98); }
+.cta-inner {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #592cd4, #7035e6);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.sheet-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 11px;
+  border: 1px solid #dbd6e8;
+  background: #ffffff;
+  color: #201b30;
+  font-size: 0.93rem;
+  font-weight: 700;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.sheet-btn:hover {
+  background: var(--bm-purple-soft);
+  border-color: var(--bm-purple);
+  color: var(--bm-purple);
+}
+.sheet-btn.subtle {
+  font-size: 0.82rem;
+  color: var(--bm-ink-muted);
+  background: #f4f2fa;
+}

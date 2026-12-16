@@ -1,0 +1,197 @@
+:root {
+  /* Authentic GTA VI BuckMe White & Purple Palette */
+  --bm-bg-outer: #e7e5f0;
+  --bm-bg: #efecf6;
+  --bm-surface: #faf9fd;
+  --bm-surface-2: #efedf8;
+  --bm-stage-grey: #b8b6c2;
+
+  --bm-purple: #5b32d6;
+  --bm-purple-mid: #7438e8;
+  --bm-purple-bright: #a33be8;
+  --bm-purple-soft: #ede7fc;
+  --bm-purple-border: rgba(91, 50, 214, 0.28);
+
+  --bm-ink: #1e1a2e;
+  --bm-ink-muted: #6c6680;
+  --bm-line: #362f4d;
+  --bm-border: #dcd8ea;
+  --bm-border-strong: #c2bcd6;
+
+  --bm-success: #169c65;
+  --bm-success-soft: #e3f8ef;
+  --bm-danger: #d9345a;
+  --bm-danger-soft: #fde8ed;
+  --bm-gold: #f5c451;
+
+  --bm-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bm-font-brand: 'Quicksand', 'Inter', sans-serif;
+  --bm-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bm-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --bm-radius-sm: 12px;
+  --bm-radius-md: 18px;
+  --bm-radius-lg: 22px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bm-bg-outer);
+  color: var(--bm-ink);
+  font-family: var(--bm-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(116, 56, 232, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(163, 59, 232, 0.12), transparent 48%);
+  background-attachment: fixed;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.mono {
+  font-family: var(--bm-font-mono);
+}
+
+.display-font {
+  font-family: var(--bm-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-wordmark {
+  font-family: var(--bm-font-brand);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+
+.bm-card {
+  background: var(--bm-surface);
+  border: 0;
+  border-radius: var(--bm-radius-md);
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(43, 29, 82, 0.06);
+}
+
+.bm-card-soft {
+  background: var(--bm-surface);
+  border: 0;
+  border-radius: var(--bm-radius-md);
+  padding: 16px;
+  box-shadow: 0 3px 12px rgba(43, 29, 82, 0.05);
+}
+
+.bm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 18px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.bm-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.bm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bm-btn-primary {
+  background: linear-gradient(135deg, var(--bm-purple), var(--bm-purple-bright));
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(91, 50, 214, 0.28);
+}
+
+.bm-btn-pink {
+  background: linear-gradient(135deg, #6d35e6, #b03ae8);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(116, 56, 232, 0.28);
+}
+
+.bm-btn-ghost {
+  background: var(--bm-surface);
+  color: var(--bm-ink);
+  border: 1.5px solid var(--bm-border-strong);
+}
+
+.bm-btn-ghost:hover {
+  border-color: var(--bm-purple);
+  color: var(--bm-purple);
+}
+
+.bm-btn-danger {
+  background: var(--bm-danger-soft);
+  color: var(--bm-danger);
+  border: 1.5px solid rgba(217, 52, 90, 0.35);
+}
+
+.bm-input {
+  width: 100%;
+  background: var(--bm-bg);
+  border: 1.5px solid var(--bm-border-strong);
+  border-radius: 13px;
+  padding: 12px 14px;
+  color: var(--bm-ink);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bm-input:focus {
+  border-color: var(--bm-purple);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(91, 50, 214, 0.14);
+}
+
+.bm-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bm-ink-muted);
+  margin-bottom: 6px;
+}
+
+.bm-chip {
+  border: 1.5px solid var(--bm-border-strong);
+  background: var(--bm-surface);
+  color: var(--bm-ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.bm-chip:hover, .bm-chip.active {
+  background: var(--bm-purple-soft);
+  border-color: var(--bm-purple);
+  color: var(--bm-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

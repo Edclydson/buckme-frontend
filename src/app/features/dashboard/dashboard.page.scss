@@ -1,0 +1,294 @@
+.dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 960px) {
+  .dash { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+}
+
+/* Purple / Premium Black Checking Hero Card */
+.checking-card {
+  display: block;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  background: linear-gradient(135deg, #542ed6 0%, #7436e8 54%, #ab3ce9 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(91, 50, 214, 0.28);
+}
+.checking-card.silver-theme {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.42), transparent 56%),
+              linear-gradient(135deg, #eef2f8 0%, #cbd3e1 52%, #98a3b7 100%);
+  color: #1f2536;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 26px rgba(82, 94, 118, 0.28);
+}
+.checking-card.gold-theme {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 248, 214, 0.42), transparent 56%),
+              linear-gradient(135deg, #fae69e 0%, #e2b33c 52%, #b57e14 100%);
+  color: #2d1d04;
+  border: 1px solid rgba(255, 243, 196, 0.55);
+  box-shadow: 0 10px 26px rgba(176, 122, 18, 0.32);
+}
+.checking-card.black-theme {
+  background: radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.22), transparent 52%),
+              linear-gradient(145deg, #1b1b20 0%, #0d0d11 58%, #070709 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+.checking-card.silver-theme .cap-badge,
+.checking-card.gold-theme .cap-badge {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.36);
+}
+.checking-card.silver-theme .checking-pill {
+  border-color: rgba(31, 37, 54, 0.34);
+  background: rgba(255, 255, 255, 0.24);
+}
+.checking-card.gold-theme .checking-pill {
+  border-color: rgba(45, 29, 4, 0.34);
+  background: rgba(255, 255, 255, 0.22);
+}
+.premium-tag {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.watermark-b {
+  position: absolute;
+  left: -6px;
+  top: -10px;
+  width: 148px;
+  height: 168px;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.checking-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wordmark {
+  font-family: var(--bm-font-brand);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  opacity: 0.96;
+}
+.cap-badge {
+  border: 0;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  letter-spacing: 0.03em;
+}
+.checking-balance {
+  position: relative;
+  text-align: right;
+  font-size: 2.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin: 14px 2px 14px;
+  line-height: 1;
+}
+.checking-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+}
+.pill-cap {
+  margin-left: auto;
+  font-size: 0.7rem;
+  opacity: 0.82;
+}
+
+/* Pending Transaction Red Alert Banner */
+.pending-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  background: #b91c24;
+  color: #ffffff;
+  border-radius: 13px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(185, 28, 36, 0.22);
+}
+.p-dot {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.p-arrow { margin-left: auto; font-size: 1.2rem; line-height: 1; }
+
+/* Bordered Family Savings Card with Mascot */
+.savings-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  gap: 10px;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.savings-card:hover {
+  box-shadow: 0 8px 24px rgba(91, 50, 214, 0.14);
+}
+.mascot-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.savings-amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--bm-purple);
+  letter-spacing: -0.02em;
+  margin-top: 2px;
+}
+.goal-track {
+  width: 68%;
+  height: 6px;
+  border-radius: 999px;
+  background: #e3dfef;
+  overflow: hidden;
+}
+.goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bm-purple);
+  transition: width 0.35s ease;
+}
+.goal-caption {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bm-ink-muted);
+}
+.outlined-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #9e98b3;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--bm-ink);
+  margin-top: 2px;
+}
+
+/* Quick Action Tiles */
+.actions-card { padding: 12px; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.act-tile {
+  display: flex; flex-direction: column; gap: 2px;
+  text-decoration: none; color: var(--bm-ink);
+  background: var(--bm-bg); border: 0;
+  border-radius: 12px; padding: 11px 12px;
+  transition: background 0.14s ease;
+}
+.act-tile:hover {
+  background: var(--bm-purple-soft);
+}
+.act-ico { font-size: 1.15rem; color: var(--bm-purple); margin-bottom: 2px; }
+.act-tile strong { font-size: 0.84rem; }
+.act-tile small { font-size: 0.71rem; color: var(--bm-ink-muted); }
+
+/* Perks Row */
+.perks-row {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; border-radius: 14px;
+  background: var(--bm-surface); border: 1px solid #ded9ea;
+  color: var(--bm-ink); cursor: pointer; text-align: left;
+}
+.perk-mini-card {
+  width: 40px; height: 26px; border-radius: 6px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #542ed6, #ab3ce9); flex-shrink: 0;
+}
+.perk-mini-card.silver { background: linear-gradient(135deg, #eef2f8, #98a3b7); }
+.perk-mini-card.gold { background: linear-gradient(135deg, #fae69e, #b57e14); }
+.perk-mini-card.black { background: linear-gradient(145deg, #1b1b20, #070709); }
+.perks-label { flex: 1; font-size: 0.94rem; font-weight: 600; }
+.row-chev { font-size: 1.35rem; line-height: 1; color: var(--bm-purple); transition: transform 0.16s ease; }
+.row-chev.open { transform: rotate(90deg); }
+
+.perks-drawer { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.perk-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px;
+  border-radius: 12px; background: var(--bm-bg);
+}
+.perk-item.active { background: var(--bm-purple-soft); border: 1.4px solid var(--bm-purple); }
+.perk-swatch { width: 32px; height: 21px; border-radius: 5px; flex-shrink: 0; }
+.perk-swatch.sw-purple { background: linear-gradient(135deg, #542ed6, #ab3ce9); }
+.perk-swatch.sw-silver { background: linear-gradient(135deg, #eef2f8, #98a3b7); }
+.perk-swatch.sw-gold { background: linear-gradient(135deg, #fae69e, #b57e14); }
+.perk-swatch.sw-black { background: linear-gradient(145deg, #1b1b20, #070709); }
+.perk-copy { flex: 1; min-width: 0; }
+.perk-copy strong { display: block; font-size: 0.8rem; }
+.perk-copy small { display: block; font-size: 0.72rem; color: var(--bm-ink-muted); }
+.perk-check { color: var(--bm-purple); font-weight: 800; }
+
+/* ATM Finder Card */
+.atm-finder { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--bm-ink); }
+.atm-finder-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.atm-hand-svg { width: 64px; height: 62px; flex-shrink: 0; }
+.atm-finder-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; text-align: right; }
+
+/* FAQs */
+.faq-section { display: flex; flex-direction: column; gap: 8px; }
+.faq-heading { margin: 0 0 2px 2px; font-size: 0.94rem; font-weight: 700; color: #463f5e; }
+.faq-item {
+  width: 100%; padding: 12px 14px; border-radius: 13px;
+  background: var(--bm-surface); border: 1px solid #ded9ea;
+  color: var(--bm-ink); text-align: left; cursor: pointer;
+}
+.faq-item.open { border-color: var(--bm-purple); }
+.faq-q-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; font-weight: 600; }
+.faq-a { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--bm-ink-muted); }
+
+/* Recent Activity */
+.sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sec-head h2 { margin: 0; font-size: 0.95rem; font-weight: 800; }
+.see-all { font-size: 0.78rem; color: var(--bm-purple); text-decoration: none; font-weight: 700; }
+.tx-list { display: flex; flex-direction: column; gap: 11px; }
+.tx-row { display: flex; align-items: center; gap: 10px; }
+.tx-icon {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 0.9rem; background: var(--bm-surface-2); flex-shrink: 0;
+}
+.tx-icon.credit { background: var(--bm-success-soft); color: var(--bm-success); }
+.tx-icon.debit { background: var(--bm-danger-soft); color: var(--bm-danger); }
+.tx-icon.internal { background: var(--bm-purple-soft); color: var(--bm-purple); }
+.tx-info { flex: 1; min-width: 0; }
+.tx-name { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-sub { font-size: 0.71rem; color: var(--bm-ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-amt { font-size: 0.83rem; font-weight: 700; }
+.tx-amt.credit { color: var(--bm-success); }
+.tx-amt.debit { color: var(--bm-danger); }
+.tx-amt.internal { color: var(--bm-purple); }
+.empty, .loading-box { text-align: center; padding: 20px 0; color: var(--bm-ink-muted); font-size: 0.85rem; }

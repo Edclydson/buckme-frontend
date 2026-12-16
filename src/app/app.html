@@ -1,0 +1,132 @@
+<div class="site">
+  <!-- Authentic GTA VI BuckMe Loading / Splash Screen (full viewport) -->
+  @if (showSplash()) {
+    <div
+      class="splash-overlay"
+      [class.premium-theme]="uiState.premiumTheme()"
+      [class.fading]="splashFading()"
+      (click)="dismissSplash()"
+      role="status"
+      aria-label="Loading buckme">
+      <div class="splash-pattern" aria-hidden="true"></div>
+      <div class="splash-center">
+        <app-buckme-logo class="splash-logo" variant="glyph" [size]="148" color="#FFFFFF" />
+        <app-buckme-wordmark [height]="44" color="#FFFFFF" />
+        @if (uiState.premiumTheme()) {
+          <span class="splash-premium-tag">PREMIUM</span>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Top navigation bar -->
+  @if (!isAtmPage()) {
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a routerLink="/" class="brand-logo" [class.premium-icon]="uiState.premiumTheme()" (click)="tap()" aria-label="buckme home">
+          <app-buckme-logo
+            class="b-glyph"
+            variant="glyph"
+            [size]="uiState.premiumTheme() ? 20 : 30"
+            [color]="uiState.premiumTheme() ? '#FFFFFF' : '#5B32D6'" />
+          <app-buckme-wordmark class="brand-word" [height]="22" color="#5B32D6" />
+        </a>
+
+        @if (auth.isAuthenticated()) {
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="tap()">Home</a>
+            <a routerLink="/transfer" routerLinkActive="active" (click)="tap()">BuckPix</a>
+            <a routerLink="/savings" routerLinkActive="active" (click)="tap()">Savings</a>
+            <a routerLink="/card" routerLinkActive="active" (click)="tap()">Card</a>
+            <a routerLink="/atm" routerLinkActive="active" (click)="tap()">ATM</a>
+            <a routerLink="/statement" routerLinkActive="active" (click)="tap()">Ledger</a>
+          </nav>
+        }
+
+        <div class="status-actions">
+          <select
+            #feedbackLanguage
+            class="feedback-language"
+            aria-label="Message language / Idioma de los mensajes / Idioma das mensagens"
+            [value]="toast.language()"
+            (change)="toast.setLanguage(feedbackLanguage.value)">
+            <option value="en" lang="en">EN</option>
+            <option value="es" lang="es">ES</option>
+            <option value="pt-BR" lang="pt-BR">PT</option>
+          </select>
+
+          @if (auth.isAuthenticated()) {
+            <div class="couple-avatars" [title]="'Signed in as @' + auth.user()?.buckTag">
+              @for (profile of profilePortraits(); track profile.portrait; let primary = $first) {
+                <span
+                  class="av av-portrait"
+                  [class.av-primary]="primary"
+                  [class.av-partner]="!primary"
+                  [class]="profile.portrait"
+                  [attr.aria-label]="profile.name"
+                  role="img"></span>
+              } @empty {
+                <span class="av av-primary">{{ (auth.user()?.fullName || 'B')[0] }}</span>
+                <span class="av av-partner" aria-hidden="true">♡</span>
+              }
+            </div>
+            <button type="button" class="icon-pill" (click)="logout()" title="Sign out" aria-label="Sign out">
+              ⏻
+            </button>
+          }
+        </div>
+      </div>
+    </header>
+  }
+
+  <!-- Authentic GTA VI "BuckMe concluído" Transfer Animation Overlay -->
+  <app-transfer-success-overlay />
+
+  <!-- Toast Overlay -->
+  <div class="toast-stack" aria-live="polite">
+    @for (item of toast.toasts(); track item.id) {
+      <div class="bm-toast" [attr.lang]="item.language" [class]="'bm-toast ' + item.kind" (click)="toast.dismiss(item.id)">
+        <div class="toast-title">{{ item.title }}</div>
+        <div class="toast-msg">{{ item.message }}</div>
+      </div>
+    }
+  </div>
+
+  <!-- Main page content -->
+  <main class="site-main" [class.wide]="isWide()" [class.auth]="isAuthPage()" [class.atm-layout]="isAtmPage()">
+    @if (isInternalPage() && !isAtmPage()) {
+      <div class="page-bar" [class.crimson]="isCrimsonHeader()">
+        <button type="button" class="back-nav-btn" (click)="goBack()" aria-label="Voltar" title="Voltar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="back-label">Back</span>
+        </button>
+
+        <h1 class="header-page-title">{{ headerTitle() }}</h1>
+
+        @if (uiState.subHeader()?.onAction) {
+          <button
+            type="button"
+            class="header-action-btn"
+            (click)="onHeaderAction()"
+            [attr.title]="uiState.subHeader()?.actionTitle"
+            [attr.aria-label]="uiState.subHeader()?.actionTitle || 'Opções'">
+            {{ uiState.subHeader()?.actionIcon }}
+          </button>
+        } @else {
+          <span class="header-spacer" aria-hidden="true"></span>
+        }
+      </div>
+    }
+
+    <router-outlet />
+  </main>
+
+  @if (!isAtmPage()) {
+    <footer class="site-footer">
+      <span>© buckme · Leonida Banking</span>
+      <span>Simulated bank — no real money.</span>
+    </footer>
+  }
+</div>

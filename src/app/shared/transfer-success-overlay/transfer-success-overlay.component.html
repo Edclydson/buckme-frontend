@@ -1,0 +1,15 @@
+@if (ui.transferOverlay(); as ov) {
+  <div class="tx-overlay" (click)="ui.dismissTransferOverlay()" role="status" aria-live="polite">
+    <div class="mint-stage">
+      <canvas #stageCanvas class="stage-canvas" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="text-stage">
+      <div class="tx-title">{{ ov.title }}</div>
+      <div class="tx-sub">{{ ov.subtitle }}</div>
+      @if (ov.amount) {
+        <div class="tx-amt">{{ ov.amount | currency:'USD':'symbol':'1.0-0' }}</div>
+      }
+    </div>
+  </div>
+}

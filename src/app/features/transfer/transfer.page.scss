@@ -1,0 +1,24 @@
+.page { display: flex; flex-direction: column; gap: 14px; }
+.page-head h1 { display: none; }
+.sub { margin: 4px 0 0; font-size: 0.82rem; color: var(--bm-ink-muted); }
+.bal-strip { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; }
+.bal-strip span { font-size: 0.78rem; color: var(--bm-ink-muted); font-weight: 600; }
+.bal-strip strong { color: var(--bm-purple); font-size: 1.05rem; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.lookup-row { display: flex; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.recipient-badge {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px;
+  border-radius: 12px; background: var(--bm-purple-soft); border: 1px solid var(--bm-purple-border);
+}
+.recipient-badge strong { display: block; font-size: 0.86rem; }
+.recipient-badge small { display: block; font-size: 0.72rem; color: var(--bm-ink-muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bm-purple); }
+.amount-input { font-size: 1.35rem; font-weight: 700; color: var(--bm-purple); }
+.receipt { border-color: var(--bm-success); display: flex; flex-direction: column; gap: 10px; }
+.r-head { display: flex; justify-content: space-between; align-items: center; }
+.r-ok { font-size: 0.75rem; font-weight: 800; color: var(--bm-success); letter-spacing: 0.08em; }
+.r-time { font-size: 0.72rem; color: var(--bm-ink-muted); }
+.r-amt { font-size: 1.9rem; font-weight: 800; color: var(--bm-purple); }
+.r-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--bm-ink-muted); }
+.r-row strong { color: var(--bm-ink); }

@@ -1,0 +1,83 @@
+<div
+  class="mascot-stage"
+  [class]="'mascot-stage tier-' + tier().toLowerCase()"
+  [class.is-cutout]="asset().cutout"
+  [class.dropping]="dropping()"
+  [class.impacted]="impacted()"
+  [class.boing]="boing()"
+  [style.height.px]="height()"
+  [style.background]="asset().bg"
+  (click)="onPoke()">
+
+  <!-- Dynamic ground shadow for cutout STARTER mascot (HUSTLER draws its own synchronized shadow) -->
+  @if (asset().cutout && tier() !== 'HUSTLER') {
+    <span class="ground-shadow" aria-hidden="true"></span>
+  }
+
+  <!-- Character layer (preloads both normal & impact expression frames for instant zero-flicker swap!) -->
+  <div class="character-rig">
+    @if (tier() === 'HUSTLER') {
+      <canvas #hustlerCanvas class="hustler-canvas" [attr.aria-label]="asset().alt" role="img"></canvas>
+    } @else {
+      <img
+        class="mascot-img"
+        [class.cutout-img]="asset().cutout"
+        [class.hidden-frame]="impacted() && !!asset().impactSrc"
+        [src]="asset().src"
+        [alt]="asset().alt"
+        decoding="async"
+      />
+      @if (asset().impactSrc) {
+        <img
+          class="mascot-img impact-frame"
+          [class.cutout-img]="asset().cutout"
+          [class.visible-frame]="impacted()"
+          [src]="asset().impactSrc"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      }
+    }
+  </div>
+
+  <!-- Ground Impact Dust Puffs (clean, subtle Rockstar-style landing) -->
+  @if (impacted()) {
+    <span class="dust-puff dust-left" aria-hidden="true"></span>
+    <span class="dust-puff dust-right" aria-hidden="true"></span>
+    @if (tier() !== 'STARTER') {
+      <span class="impact-burst b1" aria-hidden="true">{{ burstGlyph() }}</span>
+      <span class="impact-burst b2" aria-hidden="true">{{ burstGlyph() }}</span>
+    }
+  }
+
+  <!-- Idle Tier-specific Living Overlays (paused while dropping) -->
+  @if (!dropping()) {
+    @switch (tier()) {
+      @case ('STARTER') {
+        <span class="fx-tear" aria-hidden="true"></span>
+        <span class="fx-sigh" aria-hidden="true">...</span>
+      }
+      @case ('HUSTLER') {
+        <!-- Animated vector canvas already renders live blinking, coin shimmer, and happiness stars -->
+      }
+      @case ('VICE_VIP') {
+        <span class="fx-glint" aria-hidden="true"></span>
+        <span class="fx-coin coin-1" aria-hidden="true">$</span>
+        <span class="fx-coin coin-2" aria-hidden="true">$</span>
+        <span class="fx-coin coin-3" aria-hidden="true">$</span>
+      }
+      @case ('PREMIUM_BLACK') {
+        <span class="fx-glint royal" aria-hidden="true"></span>
+        <span class="fx-coin coin-1" aria-hidden="true">$</span>
+        <span class="fx-coin coin-2" aria-hidden="true">$</span>
+        <span class="fx-coin coin-3" aria-hidden="true">$</span>
+        <span class="fx-bill bill-1" aria-hidden="true">$</span>
+        <span class="fx-bill bill-2" aria-hidden="true">$</span>
+        <span class="fx-star st1" aria-hidden="true">✦</span>
+        <span class="fx-star st2" aria-hidden="true">✦</span>
+        <span class="fx-star st3" aria-hidden="true">✦</span>
+      }
+    }
+  }
+</div>

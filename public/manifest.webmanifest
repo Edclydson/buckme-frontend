@@ -1,0 +1,17 @@
+{
+  "name": "buckme · Leonida Digital Banking",
+  "short_name": "buckme",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5b2fd9",
+  "description": "Fleeca rejected you. We didn't. Leonida's fastest fintech app.",
+  "icons": [
+    {
+      "src": "/icons/buckme-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

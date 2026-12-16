@@ -1,0 +1,54 @@
+<div class="auth-wrap">
+  <div class="hero">
+    <div class="logo-ring">
+      <app-buckme-logo variant="badge" [size]="72" />
+    </div>
+    <div class="wm-wrap">
+      <app-buckme-wordmark [height]="36" color="#652CD8" />
+    </div>
+    <p class="tagline">{{ toast.text('welcome') }}</p>
+  </div>
+
+  <div class="mode-tabs">
+    <button type="button" [class.active]="mode() === 'login'" (click)="setMode('login')">Sign In</button>
+    <button type="button" [class.active]="mode() === 'register'" (click)="setMode('register')">Open Account</button>
+  </div>
+
+  @if (mode() === 'login') {
+    <form class="bm-card form-stack" (ngSubmit)="submitLogin()">
+      <div>
+        <label class="bm-label" for="id">Email or &#64;BuckTag</label>
+        <input id="id" class="bm-input" name="identifier" [(ngModel)]="identifier" placeholder="&#64;bucktag" required />
+      </div>
+      <div>
+        <label class="bm-label" for="pw">Password</label>
+        <input id="pw" class="bm-input" type="password" name="password" [(ngModel)]="password" placeholder="••••••••" required />
+      </div>
+      <button class="bm-btn bm-btn-primary" type="submit" [disabled]="loading()">
+        {{ loading() ? toast.text('connecting') : 'Access buckme' }}
+      </button>
+    </form>
+  } @else {
+    <form class="bm-card form-stack" (ngSubmit)="submitRegister()">
+      <div>
+        <label class="bm-label" for="name">Full Name</label>
+        <input id="name" class="bm-input" name="fullName" [(ngModel)]="fullName" placeholder="Your name" required />
+      </div>
+      <div>
+        <label class="bm-label" for="tag">BuckTag</label>
+        <input id="tag" class="bm-input" name="buckTag" [(ngModel)]="buckTag" placeholder="your.bucktag" required />
+      </div>
+      <div>
+        <label class="bm-label" for="email">Email</label>
+        <input id="email" class="bm-input" type="email" name="email" [(ngModel)]="email" placeholder="you@example.com" required />
+      </div>
+      <div>
+        <label class="bm-label" for="rpw">Password (min 6 chars)</label>
+        <input id="rpw" class="bm-input" type="password" name="regPassword" [(ngModel)]="regPassword" placeholder="••••••••" required />
+      </div>
+      <button class="bm-btn bm-btn-primary" type="submit" [disabled]="loading()">
+        {{ loading() ? toast.text('registering') : 'Create Account (+$2,500 Perk)' }}
+      </button>
+    </form>
+  }
+</div>
