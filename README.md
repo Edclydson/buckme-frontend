@@ -38,7 +38,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Deploying to GitHub Pages
 
-The `main` branch is deployed automatically to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The configured custom domain is `buckme.vc`; HTTPS becomes available after GitHub validates its DNS.
+The `main` branch is deployed automatically to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The site is published at `https://edclydson.github.io/buckme-frontend/`.
 
 The app uses hash-based routes so direct links and page refreshes work on GitHub Pages. The frontend can be hosted independently, but authentication and banking features require the backend API; the local development proxy (`localhost:8089`) is not available on the public site.
 
