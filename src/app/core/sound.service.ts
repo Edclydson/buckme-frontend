@@ -17,7 +17,7 @@ export class SoundService {
 
   play(cue: SfxCue): void {
     if (this.bundledFiles.has(cue) && !this.customMissing.has(cue)) {
-      const audio = new Audio(`/sfx/${cue}.mp3?v=4`);
+      const audio = new Audio(`sfx/${cue}.mp3?v=4`);
       audio.volume = 0.85;
       audio.play().catch(() => {
         this.customMissing.add(cue);

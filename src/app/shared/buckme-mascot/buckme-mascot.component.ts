@@ -14,26 +14,26 @@ interface MascotConfig {
 
 const MASCOT_ASSETS: Record<BuckMeMascotTier, MascotConfig> = {
   STARTER: {
-    src: '/mascots/starter_cutout.png',
-    impactSrc: '/mascots/starter_wince_cutout.png',
+    src: 'mascots/starter_cutout.png',
+    impactSrc: 'mascots/starter_wince_cutout.png',
     alt: 'Mascote BuckMe — Um Buckado Pobre',
     bg: '#c4beb7',
     cutout: true,
   },
   HUSTLER: {
-    src: '/mascots/hustler.jpg',
+    src: 'mascots/hustler.jpg',
     alt: 'Mascote BuckMe — No Buck do Rolê com pilha de moedas douradas',
     bg: '#eae4f2',
     cutout: true,
   },
   VICE_VIP: {
-    src: '/mascots/vice_vip.jpg',
+    src: 'mascots/vice_vip.jpg',
     alt: 'Família BuckMe VIP com óculos escuros e moedas',
     bg: '#e7decf',
     cutout: false,
   },
   PREMIUM_BLACK: {
-    src: '/mascots/premium_black.jpg',
+    src: 'mascots/premium_black.jpg',
     alt: 'Família BuckMe Black — Realeza milionária',
     bg: '#ece4cd',
     cutout: false,

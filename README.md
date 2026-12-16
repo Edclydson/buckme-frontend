@@ -36,6 +36,12 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deploying to GitHub Pages
+
+The `main` branch is deployed automatically to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The configured custom domain is `buckme.vc`; HTTPS becomes available after GitHub validates its DNS.
+
+The app uses hash-based routes so direct links and page refreshes work on GitHub Pages. The frontend can be hosted independently, but authentication and banking features require the backend API; the local development proxy (`localhost:8089`) is not available on the public site.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

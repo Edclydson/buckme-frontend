@@ -53,7 +53,7 @@ export class UiStateService {
     if (typeof document === 'undefined') return;
     const icon = document.querySelector<HTMLLinkElement>('link[rel*="icon"]');
     if (icon) {
-      icon.href = premium ? '/icons/buckme-icon-premium.svg' : '/icons/buckme-icon.svg';
+      icon.href = premium ? 'icons/buckme-icon-premium.svg' : 'icons/buckme-icon.svg';
     }
   }
 
