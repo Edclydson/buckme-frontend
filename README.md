@@ -7,7 +7,7 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
@@ -40,7 +40,9 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 The `main` branch is deployed automatically to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The site is published at `https://edclydson.github.io/buckme-frontend/`.
 
-The app uses hash-based routes so direct links and page refreshes work on GitHub Pages. The frontend can be hosted independently, but authentication and banking features require the backend API; the local development proxy (`localhost:8089`) is not available on the public site.
+Set the `BUCKME_API_ORIGIN` repository variable in **Settings → Secrets and variables → Actions → Variables** to the Render service's HTTPS origin, without `/api`. The Pages build requires this variable. Its value is public in the compiled frontend and in the browser's network requests. On Render, `CORS_ALLOWED_ORIGINS` must include `https://edclydson.github.io` so the browser can call the API.
+
+The app uses hash-based routes so direct links and page refreshes work on GitHub Pages. Local development and Docker use their existing `/api/` proxies.
 
 ## Running unit tests
 

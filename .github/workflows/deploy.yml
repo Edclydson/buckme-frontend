@@ -32,7 +32,18 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build -- --base-href /buckme-frontend/
+        env:
+          BUCKME_API_ORIGIN: ${{ vars.BUCKME_API_ORIGIN }}
+        run: |
+          api_origin=$(node -e '
+            const url = URL.parse(process.env.BUCKME_API_ORIGIN);
+            if (!url || url.protocol !== "https:" || url.href !== `${url.origin}/`) {
+              console.error("Set BUCKME_API_ORIGIN to the HTTPS origin of the Render service.");
+              process.exit(1);
+            }
+            console.log(JSON.stringify(url.origin));
+          ')
+          npm run --silent build -- --base-href /buckme-frontend/ --define "BUCKME_API_ORIGIN=$api_origin"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
