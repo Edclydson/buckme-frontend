@@ -40,7 +40,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 The `main` branch is deployed automatically to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**. The site is published at `https://edclydson.github.io/buckme-frontend/`.
 
-Set the `BUCKME_API_ORIGIN` repository variable in **Settings → Secrets and variables → Actions → Variables** to the Render service's HTTPS origin, without `/api`. The Pages build requires this variable. Its value is public in the compiled frontend and in the browser's network requests. On Render, `CORS_ALLOWED_ORIGINS` must include `https://edclydson.github.io` so the browser can call the API.
+Set the `BUCKME_API_ORIGIN` repository secret in **Settings → Secrets and variables → Actions → Secrets** to the Render service's HTTPS origin, without `/api`. The Pages build requires this secret. GitHub masks it in Actions logs, and the origin is public in the compiled frontend and the browser's network requests. On Render, `CORS_ALLOWED_ORIGINS` must include `https://edclydson.github.io` so the browser can call the API.
 
 The app uses hash-based routes so direct links and page refreshes work on GitHub Pages. Local development and Docker use their existing `/api/` proxies.
 

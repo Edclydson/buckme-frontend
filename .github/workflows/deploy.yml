@@ -33,16 +33,22 @@ jobs:
 
       - name: Build
         env:
-          BUCKME_API_ORIGIN: ${{ vars.BUCKME_API_ORIGIN }}
+          BUCKME_API_ORIGIN: ${{ secrets.BUCKME_API_ORIGIN }}
         run: |
-          api_origin=$(node -e '
+          if [[ -z "$BUCKME_API_ORIGIN" ]]; then
+            echo "::error::Set the BUCKME_API_ORIGIN repository secret in GitHub Actions."
+            exit 1
+          fi
+
+          if ! api_origin=$(node -e '
             const url = URL.parse(process.env.BUCKME_API_ORIGIN);
-            if (!url || url.protocol !== "https:" || url.href !== `${url.origin}/`) {
-              console.error("Set BUCKME_API_ORIGIN to the HTTPS origin of the Render service.");
-              process.exit(1);
-            }
+            if (!url || url.protocol !== "https:" || url.href !== `${url.origin}/`) process.exit(1);
             console.log(JSON.stringify(url.origin));
-          ')
+          '); then
+            echo "::error::BUCKME_API_ORIGIN must be an HTTPS origin without a path, query or fragment."
+            exit 1
+          fi
+
           npm run --silent build -- --base-href /buckme-frontend/ --define "BUCKME_API_ORIGIN=$api_origin"
 
       - name: Upload Pages artifact
